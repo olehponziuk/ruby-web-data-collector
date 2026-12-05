@@ -1,0 +1,25 @@
+application:
+  name: web_data_collector
+  log_level: info
+
+source:
+  url: "http://site:8088/"
+  timeout: 15
+  item: ".product"
+  fields:
+    name: { selector: ".product-title" }
+    price: { selector: ".product-price" }
+    category: { selector: ".product-category" }
+    url: { selector: ".product-title", attribute: "href" }
+
+filter:
+  min_price: 1
+
+database:
+  adapter: sqlite
+  path: "data/items.sqlite3"
+  table: items
+
+output:
+  format: json
+  path: "output/items.json"

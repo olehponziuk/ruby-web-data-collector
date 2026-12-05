@@ -1,0 +1,32 @@
+openapi: 3.0.0
+info:
+  title: Web Data Collector
+  version: "1.0"
+servers:
+  - url: http://localhost:5004
+paths:
+  /run:
+    post:
+      tags: [Part I]
+      summary: 1. Collect data from the site and save to SQLite
+      responses: { "200": { description: Result }, "500": { description: Error } }
+  /items:
+    get:
+      tags: [Part I]
+      summary: 2. Get saved items from SQLite
+      responses: { "200": { description: Items }, "500": { description: Error } }
+  /dsl/run:
+    post:
+      tags: [Part II]
+      summary: 3. Run the DSL pipeline
+      responses: { "200": { description: Result }, "500": { description: Error } }
+  /dsl/items:
+    get:
+      tags: [Part II]
+      summary: 4. Get items saved by the DSL pipeline
+      responses: { "200": { description: Items }, "500": { description: Error } }
+  /logs:
+    get:
+      tags: [Logs]
+      summary: 5. Get the last log lines
+      responses: { "200": { description: Log lines }, "500": { description: Error } }
